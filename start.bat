@@ -31,7 +31,7 @@ if errorlevel 1 (
 )
 
 for /f "delims=" %%v in ('php -r "echo PHP_VERSION;"') do set PHPV=%%v
-php -r "exit(version_compare(PHP_VERSION, '8.3.0', '>=') ? 0 : 1);"
+call php -r "exit(version_compare(PHP_VERSION, '8.3.0', '>=') ? 0 : 1);"
 if errorlevel 1 (
   echo  [X] PHP %PHPV% is too old. NOVA needs PHP 8.3 or newer.
   goto :fail
@@ -41,7 +41,7 @@ echo  [OK] PHP %PHPV%
 rem 2. Extensions Laravel needs. On Windows these are often switched off in php.ini.
 set MISSING=
 for %%e in (pdo_sqlite sqlite3 mbstring openssl fileinfo curl zip) do (
-  php -r "exit(extension_loaded('%%e') ? 0 : 1);"
+  call php -r "exit(extension_loaded('%%e') ? 0 : 1);"
   if errorlevel 1 call set MISSING=%%MISSING%% %%e
 )
 if defined MISSING (
@@ -74,14 +74,14 @@ echo  [OK] Dependencies
 rem 4. Settings and database
 if not exist .env (
   copy .env.example .env >nul
-  php artisan key:generate --no-interaction
+  call php artisan key:generate --no-interaction
   if errorlevel 1 goto :fail
 )
 if not exist database\database.sqlite (
   type nul > database\database.sqlite
-  php artisan migrate --seed --force
+  call php artisan migrate --seed --force
 ) else (
-  php artisan migrate --force
+  call php artisan migrate --force
 )
 if errorlevel 1 goto :fail
 echo  [OK] Database ready
@@ -91,7 +91,7 @@ echo  Opening http://127.0.0.1:8000  -  sign in with demo@nova.test / password
 echo  Keep this window open while you use NOVA. Press Ctrl+C to stop.
 echo.
 start "" http://127.0.0.1:8000
-php artisan serve
+call php artisan serve
 goto :eof
 
 :fail
