@@ -72,9 +72,11 @@ if not exist vendor\autoload.php (
 echo  [OK] Dependencies
 
 rem 4. Settings and database
-if not exist .env (
-  copy .env.example .env >nul
-  call php artisan key:generate --no-interaction
+if not exist .env copy .env.example .env >nul
+rem An earlier, interrupted run can leave .env without a key, so check the key itself.
+findstr /r /c:"^APP_KEY=base64:" .env >nul
+if errorlevel 1 (
+  call php artisan key:generate --force --no-interaction
   if errorlevel 1 goto :fail
 )
 if not exist database\database.sqlite (
