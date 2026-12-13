@@ -38,10 +38,12 @@ Built with Laravel 13 and installable on your phone as a Progressive Web App.
 
 ## Run it
 
-**Quick start (PHP 8.3+ and Composer):**
+**Quick start on Windows:** install [Laravel Herd](https://herd.laravel.com/windows) (one installer that gives you PHP 8.3+ and Composer), then double-click `start.bat`. It checks PHP, its extensions and Composer, tells you exactly what to fix if something is missing, and opens the app in your browser.
+
+**Quick start on macOS/Linux (PHP 8.3+ and Composer):**
 
 ```bash
-./start.sh        # Windows: start.bat
+./start.sh
 ```
 
 This installs dependencies, creates a SQLite database with three months of demo data and serves the app at http://127.0.0.1:8000.
