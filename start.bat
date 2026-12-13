@@ -8,7 +8,15 @@ echo  NOVA Finance - local start
 echo  ==========================
 echo.
 
-rem 1. PHP must be installed and on PATH
+rem 1. PHP must be installed. Herd puts php and composer in its own bin folder; a window opened
+rem    before Herd was installed does not see it on PATH yet, so look there directly too.
+where php >nul 2>nul
+if errorlevel 1 (
+  for %%d in ("%USERPROFILE%\.config\herd\bin" "%USERPROFILE%\.config\herd-lite\bin") do (
+    if exist "%%~d\php.bat" set "PATH=%%~d;%PATH%"
+    if exist "%%~d\php.exe" set "PATH=%%~d;%PATH%"
+  )
+)
 where php >nul 2>nul
 if errorlevel 1 (
   echo  [X] PHP was not found.
